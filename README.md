@@ -10,7 +10,7 @@ On Windows x64, extract the Windows release ZIP and run the command below. The b
 .\mcap-topic-rename.exe examples/two-topics.mcap renamed.mcap 0 camera/main camera/front
 ```
 
-The JSON receipt reports four messages, two edited chunks and two byte-identical chunks. If you have the official MCAP CLI, inspect the output with `mcap list channels renamed.mcap` and `mcap doctor renamed.mcap`. [MCAP CLI](https://mcap.dev/guides/cli)
+The JSON receipt reports four messages, two edited chunks and two byte-identical chunks. If you have the official MCAP CLI, inspect the output with `mcap list channels renamed.mcap` and `mcap doctor renamed.mcap`. The example deliberately repeats its schema and channel declaration across chunks. Doctor 0.4.0 reports the same two duplicate-declaration warnings on the original and renamed example and exits successfully on both. [MCAP CLI](https://mcap.dev/guides/cli)
 
 To build and run from source, use Go 1.25 or later on a 64-bit host. The following commands run from the repository root.
 

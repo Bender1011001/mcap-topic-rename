@@ -1,0 +1,24 @@
+{
+  "messages": 381,
+  "chunks": 242,
+  "byte_identical_chunk_records": 241,
+  "copied_compressed_payload_bytes": 5936686,
+  "changed_chunks": 1,
+  "renamed_data_declarations": 1,
+  "renamed_summary_declarations": 1,
+  "verified_nonzero_chunk_crcs": 242,
+  "verified_nonzero_data_crc": true,
+  "verified_nonzero_summary_crc": true,
+  "verified_message_index_entries": 381,
+  "changed_message_index_offsets": 1,
+  "relocated_chunk_start_offsets": 241,
+  "first_shifted_message": {
+    "old": 1115,
+    "new": 1129,
+    "channel": 1
+  },
+  "first_moved_chunk": {
+    "old": 30287,
+    "new": 30390
+  }
+}

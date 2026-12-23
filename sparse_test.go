@@ -90,6 +90,27 @@ func assertNativeMessages(t *testing.T, original, output []byte, r request) {
 	}
 }
 
+func TestReadmeExample(t *testing.T) {
+	in := filepath.Join("examples", "two-topics.mcap")
+	original, err := os.ReadFile(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(t.TempDir(), "renamed.mcap")
+	stats, err := run([]string{in, out, "0", "camera/main", "camera/front"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stats.Messages != 4 || stats.Chunks != 4 || stats.ChangedChunks != 2 || stats.CopiedChunks != 2 {
+		t.Fatalf("unexpected example receipt: %+v", stats)
+	}
+	edited, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertNativeMessages(t, original, edited, request{0, "camera/main", "camera/front"})
+}
+
 func TestRepeatedDeclarationAndUTF8(t *testing.T) {
 	for _, cs := range []struct {
 		name, new string

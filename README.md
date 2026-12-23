@@ -1,10 +1,12 @@
 # mcap-topic-rename
 
-Rename one topic in an indexed MCAP recording. Give the command the numeric channel ID and its current topic. It writes a new file, updates the indexes and preserves complete chunk records that do not contain the selected declaration.
+Rename a channel by ID and topic in an indexed MCAP file. The Go editor writes a new recording and updates the indexes. It leaves timestamp fields, message payloads and unrelated chunks intact, even when a payload contains the old topic as text.
+
+On a [published camera recording](examples/README.md), the new topic changed one of 242 chunks. An independent Python reader matched all 381 messages and 5,952,322 payload bytes. [View the edit receipt](examples/camera-receipt.json)
 
 ## Try the included example
 
-On Windows x64, extract the Windows release ZIP and run the command below. The bundled four-message recording uses channels `0` and `7`. The original log and publish timestamps differ, and the old topic text also occurs in message payloads and metadata.
+On Windows x64, extract the [Windows release ZIP](https://github.com/Bender1011001/mcap-topic-rename/releases/tag/v0.1.0) and run the command below. The bundled four-message recording uses channels `0` and `7`. The original log and publish timestamps differ, and the old topic text also occurs in message payloads and metadata.
 
 ```powershell
 .\mcap-topic-rename.exe examples/two-topics.mcap renamed.mcap 0 camera/main camera/front
@@ -34,7 +36,5 @@ Use a completed recording and a new output path on a filesystem that supports ha
 The editor handles MCAP v0 recordings with an empty header profile, chunked messages, complete message and chunk indexes, grouped summary offsets and repeated data/summary declarations. Chunks may use Zstandard or no compression. It checks enabled chunk, data and summary CRCs and updates every affected index. Message channel IDs, sequence numbers, log and publish timestamps, payloads, schemas and channel metadata are preserved. Strings inside message payloads or metadata can legitimately equal the old topic. [MCAP format](https://mcap.dev/spec)
 
 The input limit is 8 GiB. The grouped summary and each expanded chunk may be up to 64 MiB. The sequential reader accepts up to one million top-level data records, each at most 70 MiB. Named profiles (including ROS 1 and ROS 2), LZ4, attachments, auxiliary metadata records, unchunked messages and unsupported or inconsistent indexes cause a refusal. The numeric size limits describe inputs the reader can inspect; actual acceptance depends on the file layout.
-
-On a published three-channel camera recording, one JPEG topic rename preserved 241 of 242 complete chunk records. An independent SDK reader matched all 381 messages, both timestamps, numeric IDs, sequences and 5,952,322 payload bytes, including after a fresh save by the official MCAP CLI. [Camera source and replay](examples/README.md)
 
 The project code and generated example use the MIT license. The Windows binary includes the Go runtime and third-party modules under their respective licenses. [Project license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
